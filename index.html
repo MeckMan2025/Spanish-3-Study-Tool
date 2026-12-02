@@ -1256,6 +1256,21 @@ let GRAMMAR=[
     build(){ return shuffle([...SUBJ_WHEN]); } },
   { id:'subj-para', unit:'u3', name:'Párrafo', emoji:'📄', blurb:'one story, 13 blanks, in order — like the paragraph on the exam',
     build(){ return SUBJ_PARAGRAPH.map((it, i) => ({ ...it, ask: `(${i + 1}/${SUBJ_PARAGRAPH.length}) ${it.ask}` })); } },
+
+  // Unit 4 (4A) — Semana 15 sheet: Gramática is "Subjuntivo vs Indicativo vs
+  // Infinitivo" and WEIRDO. Quiz (Fri Dec 4): Subj/Indic/Inf multiple choice
+  // (20) and subjunctive conjugation (10), plus vocab.
+  { id:'u4-weirdo', unit:'u4', name:'WEIRDO', emoji:'🤪', blurb:'Wishes · Emotions · Impersonal · Recommendations · Doubt/Denial · Ojalá',
+    build(){ return shuffle([...WEIRDO_ITEMS]); } },
+  { id:'u4-sii', unit:'u4', name:'Subj · Indic · Inf', emoji:'⚖️', blurb:'pick the right form — the 20-point multiple choice on the quiz',
+    build(){ return shuffle(SII_ITEMS.map(it => ({ ...it, choices: shuffle([...it.choices]) }))); } },
+  { id:'u4-conj', unit:'u4', name:'Conjugación — Subjuntivo', emoji:'💭', blurb:'confíe · niegue · exija · sintamos — the Unit 4 verbs',
+    build(){ return conjDrill(U4_SUBJ_VERBS, subj, v=>SUBJ_EN[v], 'Yo form, drop the -o, opposite endings. Watch: confiar keeps the accent (confíe); negar is boot + GAR (niegue, neguemos); exigir g → j (exija); sentir e → ie in the boot, e → i in nosotros (sintamos).', 40, 'subjuntivo'); } },
+  { id:'u4-quiz', unit:'u4', name:'Quiz de Práctica', emoji:'📝', blurb:'20 subj/indic/inf + 10 conjugations, like Friday\'s quiz',
+    build(){ return [
+      ...shuffle(SII_ITEMS.map(it => ({ ...it, choices: shuffle([...it.choices]) }))).slice(0,20),
+      ...conjDrill([...U4_SUBJ_VERBS, ...Object.keys(SUBJ_DISHES)], subj, v=>SUBJ_EN[v], 'Yo form, drop the -o, opposite endings — then check: DISHES? CAR/GAR/ZAR? Boot? Accent?', 10, 'subjuntivo'),
+    ]; } },
 ];
 
 /* ======================= SUBJUNCTIVE (Unit 3) ======================= */
@@ -1283,7 +1298,8 @@ const SUBJ_YO_FORM = { tener:'tengo', hacer:'hago', poner:'pongo', salir:'salgo'
 const SUBJ_BOOT_STEM = { pensar:'piens', querer:'quier', cerrar:'cierr', entender:'entiend', poder:'pued', volver:'vuelv',
   contar:'cuent', encontrar:'encuentr', jugar:'jueg', empezar:'empiez', almorzar:'almuerz' };
 function subj(inf){
-  if(SUBJ_DISHES[inf]) return Object.fromEntries(FORMS.map((k,i)=>[k, SUBJ_DISHES[inf][i]]));
+  const fixed = SUBJ_DISHES[inf] || SUBJ_FIXED[inf];
+  if(fixed) return Object.fromEntries(FORMS.map((k,i)=>[k, fixed[i]]));
   const ar = inf.endsWith('ar')
   const E = ar ? ['e','es','e','emos','éis','en'] : ['a','as','a','amos','áis','an'];
   const plain = SUBJ_YO_FORM[inf] ? SUBJ_YO_FORM[inf].slice(0,-1) : inf.slice(0,-2);
@@ -1330,6 +1346,97 @@ const SUBJ_PARAGRAPH = [
   q('Mi abuela pide que todos ___ (comer) el pastel.','coman','Pide que + todos. -er takes a: coman.'),
   q('Ojalá que tú ___ (ir) conmigo a la fiesta.','vayas','Ojalá que → subjunctive. DISHES: vayas.'),
   q('Al final, mi prima desea que la noche ___ (ser) inolvidable.','sea','Desea que + la noche. DISHES: sea.'),
+];
+
+/* ===================== SUBJ vs INDIC vs INF (Unit 4) ===================== */
+// Unit 4 verbs whose subjunctive isn't the plain rule. confiar keeps the
+// stressed í; exigir writes g → j to keep the sound; sentir is e → ie in the
+// boot and e → i in nosotros/vosotros (an -ir stem-changer).
+const SUBJ_FIXED = {
+  confiar:['confíe','confíes','confíe','confiemos','confiéis','confíen'],
+  desconfiar:['desconfíe','desconfíes','desconfíe','desconfiemos','desconfiéis','desconfíen'],
+  exigir:['exija','exijas','exija','exijamos','exijáis','exijan'],
+  sentir:['sienta','sientas','sienta','sintamos','sintáis','sientan'],
+};
+SUBJ_BOOT_STEM.negar = 'nieg';
+Object.assign(SUBJ_EN, { apoyar:'to support', confiar:'to trust', desconfiar:'to mistrust', dudar:'to doubt', esperar:'to hope/wait',
+  guardar:'to keep', sorprender:'to surprise', temer:'to fear', negar:'to deny', exigir:'to demand', aceptar:'to accept',
+  cambiar:'to change', sentir:'to feel/be sorry' });
+const U4_SUBJ_VERBS = ['apoyar','confiar','desconfiar','dudar','esperar','guardar','sorprender','temer','negar','exigir','aceptar','cambiar','sentir'];
+
+// WEIRDO: which kind of trigger is it? All six need que + a new subject to
+// take the subjunctive (ojalá doesn't even need que).
+const WEIRDO_CH = [['W — Wishes','🌠'],['E — Emotions','😮'],['I — Impersonal','🏛️'],['R — Recommendations','👉'],['D — Doubt / Denial','🤨'],['O — Ojalá','🙏']];
+const _w = (ask, letter, why) => ({ ask:`${ask} ___`, hint:'which WEIRDO letter?', answer:WEIRDO_CH.find(c=>c[0][0]===letter)[0], choices:WEIRDO_CH, why });
+const WEIRDO_ITEMS = [
+  _w('Espero que…','W','Esperar que = hoping for something → W, wishes.'),
+  _w('Quiero que…','W','Querer que = wanting someone else to do something → W.'),
+  _w('Deseo que…','W','Desear que = wishing → W.'),
+  _w('Prefiero que…','W','Preferir que = what you would like → W.'),
+  _w('Me alegro de que…','E','Alegrarse = to be happy → E, emotion.'),
+  _w('Temo que…','E','Temer = to fear → E.'),
+  _w('Tengo miedo de que…','E','Tener miedo de = to be afraid of → E.'),
+  _w('Me sorprende que…','E','Sorprender = to surprise → E.'),
+  _w('Estoy orgulloso de que…','E','Estar orgulloso = to be proud → E.'),
+  _w('Me enojo de que…','E','Enojarse = to get angry → E.'),
+  _w('Siento que…','E','Sentir que = to be sorry that → E. (Careful: "siento que" can also mean "I feel that", which is indicative.)'),
+  _w('Es una lástima que…','I','Es + an opinion word + que → I, impersonal.'),
+  _w('Es mejor que…','I','Es mejor que → I, impersonal.'),
+  _w('Es necesario que…','I','Es necesario que → I, impersonal.'),
+  _w('Es importante que…','I','Es importante que → I, impersonal.'),
+  _w('Es posible que…','I','Es posible que → I, impersonal.'),
+  _w('Recomiendo que…','R','Recomendar = to recommend → R.'),
+  _w('Exijo que…','R','Exigir = to demand → R (telling someone what to do).'),
+  _w('Sugiero que…','R','Sugerir = to suggest → R.'),
+  _w('Te pido que…','R','Pedir = to ask someone to do something → R.'),
+  _w('Insisto en que…','R','Insistir en = to insist → R.'),
+  _w('Dudo que…','D','Dudar = to doubt → D.'),
+  _w('Niego que…','D','Negar = to deny → D.'),
+  _w('No estoy seguro de que…','D','NOT sure = doubt → D. (Estoy seguro de que, without no, is certain → indicative.)'),
+  _w('No creo que…','D','NOT believing = doubt → D. (Creo que is indicative.)'),
+  _w('Ojalá que…','O','Ojalá = let\'s hope → O. Always subjunctive, even without que.'),
+];
+
+// Three choices: subjunctive, indicative, infinitive. The rule from class:
+// WEIRDO trigger + que + a NEW subject → subjunctive. Certainty (sé, creo,
+// estoy seguro, es verdad, no dudo) → indicative. Same subject, or no que
+// after an impersonal → infinitive.
+const SII_CH = { s:'💭', i:'✅', n:'➡️' };
+const _sii = (ask, s, i, n, key, why) => ({ ask, hint:'subjuntivo, indicativo o infinitivo?', answer:{s,i,n}[key],
+  choices:[[s,SII_CH.s],[i,SII_CH.i],[n,SII_CH.n]], why });
+const SII_ITEMS = [
+  _sii('Espero que mis amigos me ___ (apoyar).','apoyen','apoyan','apoyar','s','W (espero) + que + a new subject (mis amigos) → subjunctive.'),
+  _sii('Espero ___ (tener) muchos amigos íntimos.','tenga','tengo','tener','n','No que and the same subject (yo espero, yo tengo) → infinitive.'),
+  _sii('Me alegro de que tú ___ (ser) tan sincero.','seas','eres','ser','s','E (me alegro) + que + tú → subjunctive. Ser is DISHES: seas.'),
+  _sii('Me alegro de ___ (estar) aquí contigo.','esté','estoy','estar','n','Same subject (yo me alegro, yo estoy) and no que → infinitive.'),
+  _sii('Estoy seguro de que mi amigo ___ (ser) honesto.','sea','es','ser','i','Estar seguro = certainty → indicative.'),
+  _sii('No estoy seguro de que mi amigo ___ (ser) honesto.','sea','es','ser','s','NOT sure = doubt (D) → subjunctive.'),
+  _sii('Dudo que Marta ___ (guardar) el secreto.','guarde','guarda','guardar','s','D (dudo) + que + Marta → subjunctive.'),
+  _sii('No dudo que Marta ___ (guardar) el secreto.','guarde','guarda','guardar','i','NOT doubting = certainty → indicative.'),
+  _sii('Es una lástima que ellos ___ (tener) celos.','tengan','tienen','tener','s','I (es una lástima) + que + ellos → subjunctive.'),
+  _sii('Es mejor ___ (confiar) en los demás.','confíe','confía','confiar','n','Impersonal with no que and no new subject → infinitive.'),
+  _sii('Es necesario que nosotros ___ (hablar) con honestidad.','hablemos','hablamos','hablar','s','I (es necesario) + que + nosotros → subjunctive.'),
+  _sii('Mi mamá exige que yo ___ (decir) la verdad.','diga','digo','decir','s','R (exige) + que + yo → subjunctive. Decir: digo → diga.'),
+  _sii('Ella niega que su hermana ___ (ser) chismosa.','sea','es','ser','s','D (niega) + que + su hermana → subjunctive.'),
+  _sii('Creo que Pablo ___ (ser) muy comprensivo.','sea','es','ser','i','Creer que = what you believe is true → indicative.'),
+  _sii('No creo que Pablo ___ (ser) egoísta.','sea','es','ser','s','NOT believing = doubt (D) → subjunctive.'),
+  _sii('Ojalá que nosotros ___ (reconciliarse) pronto.','nos reconciliemos','nos reconciliamos','reconciliarnos','s','O (ojalá) → always subjunctive.'),
+  _sii('Tengo miedo de que mi amigo ___ (desconfiar) de mí.','desconfíe','desconfía','desconfiar','s','E (tengo miedo de) + que + mi amigo → subjunctive. Keep the accent: desconfíe.'),
+  _sii('Tengo miedo de ___ (perder) a mis amigos.','pierda','pierdo','perder','n','Same subject (yo tengo miedo, yo pierdo) and no que → infinitive.'),
+  _sii('Me sorprende que Ana ___ (ser) tan vanidosa.','sea','es','ser','s','E (me sorprende) + que + Ana → subjunctive.'),
+  _sii('Sé que mis padres ___ (contar) conmigo.','cuenten','cuentan','contar','i','Saber que reports a fact → indicative.'),
+  _sii('Es verdad que nosotros ___ (tener) mucho en común.','tengamos','tenemos','tener','i','Es verdad = certainty, not WEIRDO → indicative.'),
+  _sii('Es obvio que tú ___ (tener) razón.','tengas','tienes','tener','i','Es obvio = certainty → indicative.'),
+  _sii('Te recomiendo que ___ (aceptar) a tus amigos tal como son.','aceptes','aceptas','aceptar','s','R (recomiendo) + que + tú → subjunctive.'),
+  _sii('Mi amiga está orgullosa de que yo ___ (cambiar) de opinión.','cambie','cambio','cambiar','s','E (está orgullosa) + que + yo → subjunctive.'),
+  _sii('Quiero ___ (sorprender) a mi mejor amiga.','sorprenda','sorprendo','sorprender','n','Same subject (yo quiero, yo sorprendo) and no que → infinitive.'),
+  _sii('Quiero que mi novia ___ (confiar) en mí.','confíe','confía','confiar','s','W (quiero) + que + mi novia → subjunctive. Keep the accent: confíe.'),
+  _sii('Mi amigo se enoja de que nosotros no lo ___ (invitar).','invitemos','invitamos','invitar','s','E (se enoja) + que + nosotros → subjunctive.'),
+  _sii('Los demás temen que tú ___ (estar) abrumado.','estés','estás','estar','s','E (temen) + que + tú → subjunctive. Estar is DISHES: estés.'),
+  _sii('Es importante ___ (apoyar) a los amigos.','apoye','apoya','apoyar','n','Impersonal with no que and no new subject → infinitive.'),
+  _sii('Pienso que mi mejor amiga ___ (ser) muy considerada.','sea','es','ser','i','Pensar que = what you believe is true → indicative.'),
+  _sii('Es posible que ellos ___ (estar) agotados.','estén','están','estar','s','I (es posible) + que + ellos → subjunctive.'),
+  _sii('Mis padres insisten en que yo ___ (ir) a la escuela.','vaya','voy','ir','s','R (insisten) + que + yo → subjunctive. Ir is DISHES: vaya.'),
 ];
 
 /* ============================ CULTURE ============================ */
