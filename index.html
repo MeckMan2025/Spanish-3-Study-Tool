@@ -661,6 +661,76 @@ let DATA = {
           {es:"el termómetro", en:"thermometer", week:11},
         ]},
       ]
+    },
+    {
+      id:"u4",
+      name:"Unit 4 — 4A",
+      sets:[
+        { name:"Cualidades", words:[
+          {es:"amable", en:"kind", week:15},
+          {es:"cariñoso", en:"loving/affectionate", week:15},
+          {es:"celoso", en:"jealous", week:15},
+          {es:"chismoso", en:"gossipy", week:15},
+          {es:"comprensivo", en:"understanding", week:15},
+          {es:"considerado", en:"considerate", week:15},
+          {es:"egoísta", en:"selfish", week:15},
+          {es:"entrometido", en:"meddlesome/interfering", week:15},
+          {es:"honesto", en:"honest", week:15},
+          {es:"íntimo", en:"close/intimate", week:15},
+          {es:"sincero", en:"sincere", week:15},
+          {es:"vanidoso", en:"vain/conceited", week:15},
+        ]},
+        { name:"Sustantivos", words:[
+          {es:"la amistad", en:"friendship"},
+          {es:"la confianza", en:"trust"},
+          {es:"la cualidad", en:"quality"},
+        ]},
+        { name:"Verbos", words:[
+          {es:"alegrarse", en:"to be happy/delighted"},
+          {es:"apoyar", en:"to support (each other)"},
+          {es:"confiar", en:"to trust"},
+          {es:"contar con", en:"to count on"},
+          {es:"desconfiar", en:"to mistrust"},
+          {es:"esperar", en:"to hope/wait"},
+          {es:"guardar un secreto", en:"to keep a secret"},
+          {es:"reconciliarse", en:"to become friends again"},
+          {es:"sorprender", en:"to surprise"},
+          {es:"sorprenderse", en:"to be surprised"},
+          {es:"temer", en:"to fear"},
+        ]},
+        { name:"Expresiones", words:[
+          {es:"aceptar tal como soy", en:"to accept me the way I am"},
+          {es:"aceptar tal como eres", en:"to accept you the way you are"},
+          {es:"cambiar de opinión", en:"to change one's mind"},
+          {es:"juntos/juntas", en:"together"},
+          {es:"ojalá", en:"let's hope that"},
+          {es:"tener en común", en:"to have in common"},
+          {es:"tener celos", en:"to be jealous"},
+          {es:"tener razón", en:"to be right/correct", week:15},
+          {es:"los demás", en:"the others", week:15},
+        ]},
+        { name:"Los Estados de Ánimo", words:[
+          {es:"ansioso", en:"anxious", week:15},
+          {es:"abrumado", en:"overwhelmed", week:15},
+          {es:"agotado", en:"exhausted", week:15},
+          {es:"rendido", en:"worn out", week:15},
+        ]},
+        // On the Semana 15 sheet's vocab list but not on the packet pages; the
+        // English is the usual meaning, not copied from a sheet.
+        { name:"Expresiones del Subjuntivo", words:[
+          {es:"dudar", en:"to doubt", week:15},
+          {es:"enojarse", en:"to get angry", week:15},
+          {es:"estar orgulloso", en:"to be proud", week:15},
+          {es:"estar seguro", en:"to be sure", week:15},
+          {es:"es una lástima", en:"it's a shame", week:15},
+          {es:"es mejor", en:"it's better", week:15},
+          {es:"es necesario", en:"it's necessary", week:15},
+          {es:"exigir", en:"to demand", week:15},
+          {es:"negar", en:"to deny", week:15},
+          {es:"sentirse", en:"to feel", week:15},
+          {es:"tener miedo de", en:"to be afraid of", week:15},
+        ]},
+      ]
     }
   ]
 };
@@ -1345,8 +1415,11 @@ let CULTURE = [
 // which is what happens when a review sheet repeats earlier words. Untagged words
 // are in "All" only. Add a week by adding a set with a `week:` — the hub picks it
 // up on its own.
+// The by-name rule is Unit 1's only: later units have their own "Verbos" sets
+// that are not Semana 2.
 DATA.units.forEach(u=>u.sets.forEach(s=>{
   const wk = s.week != null ? s.week
+    : u.id !== 'u1' ? null
     : /pregunta/i.test(s.name) ? 1
     : /verbo/i.test(s.name) ? 2
     : null;
