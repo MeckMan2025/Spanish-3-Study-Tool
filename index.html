@@ -681,33 +681,47 @@ let DATA = {
           {es:"vanidoso", en:"vain/conceited", week:15},
         ]},
         { name:"Sustantivos", words:[
-          {es:"la amistad", en:"friendship"},
-          {es:"la confianza", en:"trust"},
-          {es:"la cualidad", en:"quality"},
+          {es:"la amistad", en:"friendship", week:16, part:{16:"Vocab"}},
+          {es:"la confianza", en:"trust", week:16, part:{16:"Vocab"}},
+          {es:"la cualidad", en:"quality", week:16, part:{16:"Vocab"}},
         ]},
         { name:"Verbos", words:[
-          {es:"alegrarse", en:"to be happy/delighted"},
-          {es:"apoyar", en:"to support (each other)"},
-          {es:"confiar", en:"to trust"},
-          {es:"contar con", en:"to count on"},
-          {es:"desconfiar", en:"to mistrust"},
-          {es:"esperar", en:"to hope/wait"},
-          {es:"guardar un secreto", en:"to keep a secret"},
-          {es:"reconciliarse", en:"to become friends again"},
-          {es:"sorprender", en:"to surprise"},
-          {es:"sorprenderse", en:"to be surprised"},
-          {es:"temer", en:"to fear"},
+          {es:"alegrarse", en:"to be happy/delighted", week:16, part:{16:"Vocab"}},
+          {es:"apoyar", en:"to support (each other)", week:16, part:{16:"Vocab"}},
+          {es:"confiar", en:"to trust", week:16, part:{16:"Vocab"}},
+          {es:"contar con", en:"to count on", week:16, part:{16:"Vocab"}},
+          {es:"desconfiar", en:"to mistrust", week:16, part:{16:"Vocab"}},
+          {es:"esperar", en:"to hope/wait", week:16, part:{16:"Vocab"}},
+          {es:"guardar un secreto", en:"to keep a secret", week:16, part:{16:"Vocab"}},
+          {es:"reconciliarse", en:"to become friends again", week:16, part:{16:"Vocab"}},
+          {es:"sorprender", en:"to surprise", week:16, part:{16:"Vocab"}},
+          {es:"sorprenderse", en:"to be surprised", week:16, part:{16:"Vocab"}},
+          {es:"temer", en:"to fear", week:16, part:{16:"Vocab"}},
+          // New on the Semana 16 sheet. The English is the usual meaning, not copied from a sheet.
+          {es:"apoyarse", en:"to support each other", week:16, part:{16:"Vocab"}},
+          {es:"aconsejar", en:"to advise", week:16, part:{16:"Vocab"}},
+          {es:"desear", en:"to wish/desire", week:16, part:{16:"Vocab"}},
+          {es:"preferir", en:"to prefer", week:16, part:{16:"Vocab"}},
+          {es:"recomendar", en:"to recommend", week:16, part:{16:"Vocab"}},
+          {es:"sugerir", en:"to suggest", week:16, part:{16:"Vocab"}},
+          {es:"suplicar", en:"to beg/plead", week:16, part:{16:"Vocab"}},
         ]},
         { name:"Expresiones", words:[
-          {es:"aceptar tal como soy", en:"to accept me the way I am"},
+          {es:"aceptar tal como soy", en:"to accept me the way I am", week:16, part:{16:"Vocab"}},
           {es:"aceptar tal como eres", en:"to accept you the way you are"},
-          {es:"cambiar de opinión", en:"to change one's mind"},
-          {es:"juntos/juntas", en:"together"},
-          {es:"ojalá", en:"let's hope that"},
-          {es:"tener en común", en:"to have in common"},
-          {es:"tener celos", en:"to be jealous"},
+          {es:"cambiar de opinión", en:"to change one's mind", week:16, part:{16:"Vocab"}},
+          {es:"juntos/juntas", en:"together", week:16, part:{16:"Vocab"}},
+          {es:"ojalá", en:"let's hope that", week:16, part:{16:"Vocab"}},
+          {es:"tener en común", en:"to have in common", week:16, part:{16:"Vocab"}},
+          {es:"tener celos", en:"to be jealous", week:16, part:{16:"Vocab"}},
           {es:"tener razón", en:"to be right/correct", week:15},
           {es:"los demás", en:"the others", week:15},
+          // Semana 16: certainty. With que these take the indicative (not WEIRDO).
+          {es:"es cierto", en:"it's certain/true", week:16, part:{16:"Vocab"}},
+          {es:"es evidente", en:"it's evident", week:16, part:{16:"Vocab"}},
+          {es:"es obvio", en:"it's obvious", week:16, part:{16:"Vocab"}},
+          {es:"es seguro", en:"it's sure/certain", week:16, part:{16:"Vocab"}},
+          {es:"es verdad", en:"it's true", week:16, part:{16:"Vocab"}},
         ]},
         { name:"Los Estados de Ánimo", words:[
           {es:"ansioso", en:"anxious", week:15},
@@ -1267,9 +1281,15 @@ let GRAMMAR=[
     build(){ return shuffle(SII_ITEMS.map(it => ({ ...it, choices: shuffle([...it.choices]) }))); } },
   { id:'u4-practica', unit:'u4', name:'Práctica', emoji:'✏️', blurb:'the six sentences from the notes, in order',
     build(){ return U4_PRACTICA.map((it, i) => ({ ...it, ask: `(${i + 1}/${U4_PRACTICA.length}) ${it.ask}` })); } },
-  { id:'u4-conj', unit:'u4', name:'Conjugación — Subjuntivo', emoji:'💭', blurb:'the Unit 4 verbs: apoye · confíe · dude · tema',
+  { id:'u4-conj', unit:'u4', name:'Conjugación — Subjuntivo', emoji:'💭', blurb:'the Unit 4 verbs: apoye · confíe · prefiera · sugiera',
     build(){ return conjDrill(U4_SUBJ_VERBS, subj, v=>SUBJ_EN[v], 'Yo form, drop the -o, opposite endings. Confiar and desconfiar keep the accent: confíe, desconfíen.', 40, 'subjuntivo'); } },
-  { id:'u4-quiz', unit:'u4', name:'Quiz de Práctica', emoji:'📝', blurb:'20 subj/indic/inf + 10 conjugations, like Friday\'s quiz',
+  { id:'u4-quiz16', unit:'u4', name:'Quiz de Práctica — Semana 16', emoji:'📝', blurb:'10 vocab + 20 subj/indic/inf + 10 conjugations, like Friday Dec 11',
+    build(){ return [
+      ...vocab16(10),
+      ...shuffle(SII_ITEMS.map(it => ({ ...it, choices: shuffle([...it.choices]) }))).slice(0,20),
+      ...conjDrill(U4_SUBJ_VERBS, subj, v=>SUBJ_EN[v], 'Yo form, drop the -o, opposite endings.', 10, 'subjuntivo'),
+    ]; } },
+  { id:'u4-quiz', unit:'u4', name:'Quiz de Práctica — Semana 15', emoji:'🗒️', blurb:'20 subj/indic/inf + 10 conjugations, like the Dec 4 quiz',
     build(){ return [
       ...shuffle(SII_ITEMS.map(it => ({ ...it, choices: shuffle([...it.choices]) }))).slice(0,20),
       ...conjDrill(U4_SUBJ_VERBS, subj, v=>SUBJ_EN[v], 'Yo form, drop the -o, opposite endings.', 10, 'subjuntivo'),
@@ -1356,10 +1376,23 @@ const SUBJ_PARAGRAPH = [
 const SUBJ_FIXED = {
   confiar:['confíe','confíes','confíe','confiemos','confiéis','confíen'],
   desconfiar:['desconfíe','desconfíes','desconfíe','desconfiemos','desconfiéis','desconfíen'],
+  // -ir stem-changers: e → ie in the boot, and e → i in nosotros/vosotros.
+  preferir:['prefiera','prefieras','prefiera','prefiramos','prefiráis','prefieran'],
+  sugerir:['sugiera','sugieras','sugiera','sugiramos','sugiráis','sugieran'],
 };
+SUBJ_BOOT_STEM.recomendar='recomiend';
 Object.assign(SUBJ_EN, { apoyar:'to support', confiar:'to trust', desconfiar:'to mistrust', dudar:'to doubt', esperar:'to hope/wait',
-  guardar:'to keep', sorprender:'to surprise', temer:'to fear', aceptar:'to accept', cambiar:'to change', repasar:'to review' });
-const U4_SUBJ_VERBS = ['apoyar','confiar','desconfiar','dudar','esperar','guardar','sorprender','temer','aceptar','cambiar','estudiar','repasar'];
+  guardar:'to keep', sorprender:'to surprise', temer:'to fear', aceptar:'to accept', cambiar:'to change', repasar:'to review',
+  aconsejar:'to advise', desear:'to wish', preferir:'to prefer', recomendar:'to recommend', sugerir:'to suggest', suplicar:'to beg' });
+const U4_SUBJ_VERBS = ['apoyar','confiar','desconfiar','dudar','esperar','guardar','sorprender','temer','aceptar','cambiar','estudiar','repasar',
+  'aconsejar','desear','preferir','recomendar','sugerir','suplicar'];
+// Semana 16 vocab part of the quiz: half spelling (English → type the Spanish),
+// half definitions (Spanish → pick the English).
+const vocab16 = (n=10) => { const ws=shuffle(DATA.units.find(u=>u.id==='u4').sets.flatMap(s=>s.words).filter(w=>weeksOf(w).includes(16)));
+  return ws.slice(0,n).map((w,i)=> i%2===0
+    ? { ask:`${w.en} → español`, hint:'spelling: write it in Spanish, with accents and article', answer:w.es, why:`${w.es} = ${w.en}` }
+    : { ask:w.es, hint:'definition: what does it mean?', answer:w.en, why:`${w.es} = ${w.en}`,
+        choices:shuffle([w, ...shuffle(ws.filter(x=>x!==w)).slice(0,3)]).map(x=>[x.en,'📖']) }); };
 
 // WEIRDO, with the letters as the Unidad 4 page names them. Every phrase is
 // from the class WEIRDO chart.
@@ -1427,6 +1460,21 @@ const SII_ITEMS = [
   _sii('Es importante ___ a los amigos. (apoyar)','apoye','apoya','apoyar','n'),
   _sii('Los demás temen que tú ___ abrumado. (estar)','estés','estás','estar','s','temen'),
   _sii('Mi mamá insiste en que yo ___ la verdad. (decir)','diga','digo','decir','s','insiste en'),
+  // Semana 16 vocab: es cierto / evidente / obvio / seguro / verdad state a fact (indicative);
+  // desear, preferir, recomendar, sugerir, aconsejar, suplicar are WEIRDO (subjunctive).
+  _sii('Es verdad que mi amiga ___ muy sincera. (ser)','sea','es','ser','i','es verdad'),
+  _sii('Es obvio que tú ___ celos. (tener)','tengas','tienes','tener','i','es obvio'),
+  _sii('Es evidente que nosotros ___ mucho en común. (tener)','tengamos','tenemos','tener','i','es evidente'),
+  _sii('Es cierto que Miguel siempre me ___. (apoyar)','apoye','apoya','apoyar','i','es cierto'),
+  _sii('Es seguro que ellos ___ juntos. (estar)','estén','están','estar','i','es seguro'),
+  _sii('No es cierto que Ana ___ chismosa. (ser)','sea','es','ser','s','no es cierto'),
+  _sii('Te aconsejo que ___ el secreto. (guardar)','guardes','guardas','guardar','s','te aconsejo'),
+  _sii('Mis padres desean que yo ___ buenos amigos. (tener)','tenga','tengo','tener','s','desean'),
+  _sii('Prefiero que tú me ___ tal como soy. (aceptar)','aceptes','aceptas','aceptar','s','prefiero'),
+  _sii('Le suplico a mi hermano que ___ en mí. (confiar)','confíe','confía','confiar','s','le suplico'),
+  _sii('Recomiendo que ustedes ___ de opinión. (cambiar)','cambien','cambian','cambiar','s','recomiendo'),
+  _sii('Sugiero que nosotros le ___ la verdad. (decir)','digamos','decimos','decir','s','sugiero'),
+  _sii('Deseo ___ con mis amigos. (contar)','cuente','cuento','contar','n'),
 ];
 
 /* ============================ CULTURE ============================ */
@@ -1583,7 +1631,7 @@ function weeksInUnit(){
   const names=all.filter(x=>typeof x==='string');
   return [...nums, ...names];
 }
-const WEEK_ICONS=["1️⃣","2️⃣","3️⃣","4️⃣","5️⃣","6️⃣","7️⃣","8️⃣","9️⃣","🔟","1️⃣1️⃣","1️⃣2️⃣","1️⃣3️⃣","1️⃣4️⃣","1️⃣5️⃣"];
+const WEEK_ICONS=["1️⃣","2️⃣","3️⃣","4️⃣","5️⃣","6️⃣","7️⃣","8️⃣","9️⃣","🔟","1️⃣1️⃣","1️⃣2️⃣","1️⃣3️⃣","1️⃣4️⃣","1️⃣5️⃣","1️⃣6️⃣","1️⃣7️⃣","1️⃣8️⃣"];
 // Named groups get an icon of their own; anything unlisted falls back to 🗂️.
 const GROUP_ICONS={"Food Vocab":"🍎"};
 // A word on two weeks' sheets can be in a different part of each:
@@ -3978,10 +4026,13 @@ function groupedWords(withBox){
 }
 // A week can be split the way the quiz is — `part:"Spelling"`, `part:"Matching"`
 // — and then it opens on one square per part instead of one long list.
-const PART_ICONS={Spelling:"✏️", Matching:"🔀", Conjugating:"🕰️"};
+const PART_ICONS={Spelling:"✏️", Matching:"🔀", Conjugating:"🕰️", Vocab:"📚", "Subj/Indic/Inf":"⚖️", Conjugation:"💭", "Quiz de Práctica":"📝"};
 // A quiz can have a part that is not words — Semana 12's imperfect
 // conjugations. It sits beside Spelling and Matching and opens a drill.
-const WEEK_DRILLS={ s2u5:{ 12:[{part:'Conjugating', drill:'s2-impf-custom', meta:'Imperfect — choose verbs, pronouns, kinds'}] } };
+// Semana 16 (Unit 4A) quiz, Fri Dec 11: Vocab 10 (spelling & definitions), Subj/Indic/Inf 20, Conjugation 10 (subjunctive).
+const WEEK_DRILLS={ s2u5:{ 12:[{part:'Conjugating', drill:'s2-impf-custom', meta:'Imperfect — choose verbs, pronouns, kinds'}] },
+  u4:{ 16:[{part:'Subj/Indic/Inf', drill:'u4-sii', meta:'the 20-point part'}, {part:'Conjugation', drill:'u4-conj', meta:'subjunctive, the 10-point part'},
+    {part:'Quiz de Práctica', drill:'u4-quiz16', meta:'all 40 points, like Friday Dec 11'}] } };
 const weekDrills = () => (WEEK_DRILLS[unit().id]||{})[weekNum(state.week)] || [];
 function partsInWeek(){ const was=state.wpart; state.wpart=null; const ps=[...new Set(allWords().map(w=>w.part).filter(Boolean))]; state.wpart=was; return ps; }
 function renderParts(c, parts){
