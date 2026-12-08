@@ -3511,6 +3511,159 @@ function natRecognitionItems(){
   return out;
 }
 
+// ---- Spanish 2 Unit 6 (Los Quehaceres): comparisons of inequality and superlatives ----
+// From the class sheets: "Comparisons of Inequality" and "Superlatives".
+const CMP_WHY = 'Unequal: más / menos + noun, adjective or adverb + que. With a verb: verb + más / menos que.';
+const CMP_ITEMS = [
+  ['Yo leo ___ libros ___ tú.','more … than','más que'],
+  ['Ella es ___ alta ___ él.','more … than','más que'],
+  ['Tú corres ___ rápidamente ___ los profesores.','less … than','menos que'],
+  ['Él come ___ ___ ella.','less than (verb)','menos que'],
+  ['Yo tengo ___ dinero ___ tú.','more … than','más que'],
+  ['Ella es ___ baja ___ yo.','more … than (shorter)','más que'],
+  ['Ellos leen ___ lentamente ___ nosotros.','less … than','menos que'],
+  ['Él camina ___ ___ ella.','less than (verb)','menos que'],
+  ['Mi hermano barre el piso ___ rápidamente ___ yo.','more … than','más que'],
+  ['Mi cuarto está ___ limpio ___ el baño.','less … than','menos que'],
+  ['Yo lavo ___ platos ___ mi hermana.','more … than','más que'],
+  ['La cocina está ___ sucia ___ la sala.','more … than','más que'],
+  ['Tú pasas la aspiradora ___ ___ yo.','less than (verb)','menos que'],
+  ['El sótano es ___ grande ___ el garaje.','more … than','más que'],
+  ['Nosotros cocinamos ___ ___ ellos.','more than (verb)','más que'],
+  ['Mi papá corta el césped ___ ___ mi mamá.','less than (verb)','menos que'],
+  ['Hay ___ quehaceres en el apartamento ___ en la casa.','less … than','menos que'],
+  ['Mi hermana hace la cama ___ rápidamente ___ yo.','more … than','más que'],
+].map(([ask, hint, answer])=>({ ask, hint:`${hint} — type both words`, answer, why:CMP_WHY }));
+
+// The four irregular comparatives. They take -es in the plural, never -a.
+const IRR_CMP = { bueno:['mejor','mejores','better'], malo:['peor','peores','worse'], joven:['menor','menores','younger'], viejo:['mayor','mayores','older'] };
+const IRR_CMP_WHY = 'bueno → mejor, malo → peor, joven → menor, viejo → mayor. No "más", and no -a: just -es for plural.';
+const IRR_CMP_ITEMS = [
+  ...Object.entries(IRR_CMP).flatMap(([adj,[s,p,en]])=>[
+    { ask:`más ${adj}`, hint:`${en} — one word, singular`, answer:s, why:IRR_CMP_WHY },
+    { ask:`más ${adj}s`.replace('jovens','jóvenes'), hint:`${en} — one word, plural`, answer:p, why:IRR_CMP_WHY } ]),
+  ...[
+    ['El español es ___ que el francés.','better','mejor'],
+    ['Los gatos son ___ que los perros.','worse','peores'],
+    ['Mi hermana es ___ que yo.','younger','menor'],
+    ['Los profesores de francés son ___ que los dinosaurios.','older','mayores'],
+    ['La librería tiene ___ libros que la biblioteca.','better','mejores'],
+    ['La cafetería tiene ___ comida que el restaurante.','worse','peor'],
+    ['Mis abuelos son ___ que mi primo.','older','mayores'],
+    ['Mi primo es ___ que mis abuelos.','younger','menor'],
+    ['Esta escoba es ___ que la mopa.','better','mejor'],
+    ['Las esponjas son ___ que los trapos.','worse','peores'],
+    ['Mis hermanos son ___ que yo.','younger','menores'],
+    ['Mi abuela es ___ que mi mamá.','older','mayor'],
+    ['Tus productos de limpieza son ___ que mis productos.','better','mejores'],
+    ['Mi cuarto es ___ que tu cuarto.','worse','peor'],
+  ].map(([ask, hint, answer])=>({ ask, hint, answer, why:IRR_CMP_WHY })),
+];
+
+// "Golden Rule" of agreement: the adjective still matches the noun it describes.
+const GOLDEN_ITEMS = [
+  ['Él es más ___ que ella. (alto)',['alto','alta','altos','altas'],'alto','Él is masculine singular → alto.'],
+  ['Ella es menos ___ que él. (alto)',['alto','alta','altos','altas'],'alta','Ella is feminine singular → alta.'],
+  ['Nosotros estamos menos ___ que ellas. (cansado)',['cansado','cansada','cansados','cansadas'],'cansados','Nosotros is masculine plural → cansados.'],
+  ['Ellas están más ___ que nosotros. (cansado)',['cansado','cansada','cansados','cansadas'],'cansadas','Ellas is feminine plural → cansadas.'],
+  ['La cocina está más ___ que el baño. (limpio)',['limpio','limpia','limpios','limpias'],'limpia','La cocina is feminine singular → limpia.'],
+  ['Los platos están más ___ que la mesa. (sucio)',['sucio','sucia','sucios','sucias'],'sucios','Los platos is masculine plural → sucios.'],
+  ['Las sábanas están menos ___ que la ropa. (sucio)',['sucio','sucia','sucios','sucias'],'sucias','Las sábanas is feminine plural → sucias.'],
+  ['El garaje está menos ___ que el sótano. (limpio)',['limpio','limpia','limpios','limpias'],'limpio','El garaje is masculine singular → limpio.'],
+  ['Mis abuelos son ___ que mi primo. (older)',['mayor','mayores','mayora','mayoras'],'mayores','Plural → mayores. Mayor never takes -a.'],
+  ['Mis hermanas son ___ que yo. (younger)',['menor','menores','menora','menoras'],'menores','Plural → menores. Menor never takes -a, even for girls.'],
+  ['La librería tiene ___ libros que la biblioteca. (better)',['mejor','mejores','mejora','mejoras'],'mejores','It describes libros (plural) → mejores.'],
+  ['La cafetería tiene ___ comida que el restaurante. (worse)',['peor','peores','peora','peoras'],'peor','It describes comida (singular) → peor.'],
+].map(([ask, opts, answer, why])=>({ ask, hint:'which form agrees?', answer, choices:opts.map(o=>[o,'🧲']), why }));
+
+const SUP_WHY = 'Superlative: el/la/los/las + noun + más/menos + adjective + de. (de + el = del)';
+const SUP_ITEMS = [
+  ['Luis es el chico ___ alto ___ la clase.','the most … in','más de',SUP_WHY],
+  ['La Sra. Risius es la profesora ___ cómica ___ la escuela.','the most … in','más de',SUP_WHY],
+  ['Mis amigos compran los libros ___ interesantes ___ la librería.','the most … in','más de',SUP_WHY],
+  ['La Paz es la ciudad capital ___ alta ___ mundo.','the most … in the','más del',SUP_WHY],
+  ['Yo como los ___ tacos del mundo cuando voy a México.','the best','mejores','Mejor/peor/mayor/menor replace más + adjective: los mejores tacos.'],
+  ['De niño, yo recibía los ___ regalos de mi tía.','the worst','peores','Mejor/peor/mayor/menor replace más + adjective: los peores regalos.'],
+  ['Yo soy la ___ prima de mi familia.','the oldest','mayor','Mejor/peor/mayor/menor replace más + adjective: la mayor prima.'],
+  ['Ellas son las ___ chicas del equipo.','the youngest','menores','Mejor/peor/mayor/menor replace más + adjective: las menores chicas.'],
+  ['Mi cuarto es el cuarto ___ limpio ___ la casa.','the most … in','más de',SUP_WHY],
+  ['El baño es el cuarto ___ sucio ___ la casa.','the least … in','menos de',SUP_WHY],
+  ['Lavar la ropa es el quehacer ___ aburrido ___ todos.','the most … of','más de',SUP_WHY],
+  ['Mi hermano es el chico ___ perezoso ___ la familia.','the least … in','menos de',SUP_WHY],
+  ['La cocina es la habitación ___ grande ___ apartamento.','the most … in the','más del',SUP_WHY],
+  ['Esta es la ___ escoba de la tienda.','the best','mejor','Mejor/peor/mayor/menor replace más + adjective: la mejor escoba.'],
+  ['Mi abuelo es el ___ de la familia.','the oldest — no noun','mayor','Without the noun: el + mayor + de.'],
+  ['Luis es ___ más alto de la clase.','the — no noun','el','Leave out the noun and keep the article: el más alto de la clase.'],
+  ['Ana y Sofía son ___ más cómicas de la escuela.','the — no noun','las','Leave out the noun and keep the article: las más cómicas de la escuela.'],
+].map(([ask, hint, answer, why])=>({ ask, hint: answer.includes(' ') ? `${hint} — type both words` : hint, answer, why }));
+const SUP_CHOICE_ITEMS = [
+  ['Luis is the tallest in the class.',['Luis es el más alto de la clase.','Luis es más alto de la clase.','Luis es el más alto que la clase.'],0,'Without the noun: article + más + adjective + de. Keep the "el"; use "de", not "que".'],
+  ['She is the funniest girl in the school.',['Ella es la chica más cómica de la escuela.','Ella es la chica más cómica que la escuela.','Ella es más cómica chica de la escuela.'],0,'Superlatives use de ("in/of"); comparisons use que ("than").'],
+  ['He is taller than her.',['Él es más alto que ella.','Él es más alto de ella.','Él es el más alto de ella.'],0,'Comparing two people → más … que.'],
+  ['The kitchen is the dirtiest room in the house.',['La cocina es el cuarto más sucio de la casa.','La cocina es el cuarto más sucio que la casa.','La cocina es más sucio cuarto de la casa.'],0,'el + noun + más + adjective + de.'],
+  ['They are the best tacos in the world.',['Son los mejores tacos del mundo.','Son los más buenos tacos del mundo.','Son los mejores tacos que el mundo.'],0,'Bueno is irregular: los mejores, not los más buenos. de + el = del.'],
+  ['I am the oldest in my family.',['Yo soy el mayor de mi familia.','Yo soy el más viejo que mi familia.','Yo soy mayor que mi familia.'],0,'Viejo (for people\'s age) → mayor; superlative uses el + mayor + de.'],
+  ['Which word goes in a superlative: "el chico más alto ___ la clase"?',['de','que','como'],0,'Superlatives use de. Que is for comparisons ("than").'],
+  ['Which word goes in a comparison: "Ella es más alta ___ él"?',['que','de','del'],0,'Comparisons use que ("than").'],
+].map(([ask, opts, i, why])=>({ ask, hint:'pick the right Spanish', answer:opts[i], choices:shuffle(opts).map(o=>[o,'🏆']), why }));
+
+// Absolute superlatives: drop the last vowel, add -ísimo/-ísima/-ísimos/-ísimas = "very / extremely".
+// Spelling changes keep the sound: c → qu, g → gu, z → c.
+const _noAcute = w => w.normalize('NFD').replace(/\u0301/g,'').normalize('NFC'); // keeps ñ
+function absSupStem(adj){ return _noAcute(_absStem(adj)); } // the stress moves to the í: cómico → comiquísimo
+function _absStem(adj){
+  if(/z$/.test(adj)) return adj.slice(0,-1)+'c';
+  if(/co$/.test(adj)) return adj.slice(0,-2)+'qu';
+  if(/go$/.test(adj)) return adj.slice(0,-2)+'gu';
+  if(/io$/.test(adj)) return adj.slice(0,-2);
+  if(/[aeiou]$/.test(adj)) return adj.slice(0,-1);
+  return adj; // fácil → facil- (accent dropped in absSupStem)
+}
+const absSup = (adj, g, pl) => absSupStem(adj)+'ísim'+(g==='f'?'a':'o')+(pl?'s':'');
+function absSupWhy(adj){
+  if(/z$/.test(adj)) return `${adj}: z → c, then -ísimo (z can't go before i).`;
+  if(/co$/.test(adj)) return `${adj}: c → qu to keep the hard "k" sound, then -ísimo.${/[áéíóú]/.test(adj)?' The old accent goes away.':''}`;
+  if(/go$/.test(adj)) return `${adj}: g → gu to keep the hard "g" sound, then -ísimo.`;
+  if(/io$/.test(adj)) return `${adj}: drop the -io, then -ísimo (only one i).`;
+  if(/[aeiou]$/.test(adj)) return `${adj}: drop the last vowel, add -ísimo/a/os/as to match.${/[áéíóú]/.test(adj)?' The old accent goes away.':''}`;
+  return `${adj}: ends in a consonant — add -ísimo; the old accent goes away.`;
+}
+const ABS_ADJS = [['cansado','tired'],['lindo','pretty'],['bueno','good'],['grande','big'],['rico','rich'],['largo','long'],['feliz','happy'],
+  ['alto','tall'],['limpio','clean'],['sucio','dirty'],['cómico','funny'],['aburrido','boring'],['interesante','interesting'],['pequeño','small'],
+  ['fácil','easy'],['difícil','difficult'],['blanco','white'],['simpático','nice'],['malo','bad'],['guapo','good-looking']];
+const ABS_WHO = [['él','m',0],['ella','f',0],['ellos','m',1],['ellas','f',1],['el cuarto','m',0],['la casa','f',0],['los platos','m',1],['las sábanas','f',1]];
+const ABS_SENTENCES = [
+  ['Los chicos están ___. Ellos acaban de estudiar toda la noche.','cansado','cansadísimos'],
+  ['Esta falda es ___. ¿Dónde la compraste?','lindo','lindísima'],
+  ['Este programa es ___. Me encantan los actores.','bueno','buenísimo'],
+  ['Tus pies son ___. ¿Puedes encontrar zapatos en la zapatería?','grande','grandísimos'],
+  ['Mis tíos son ___. Tienen casas en Miami, Vale, Chicago y Napa.','rico','riquísimos'],
+  ['Los libros de Harry Potter son ___. Cada uno contiene más de 500 páginas.','largo','larguísimos'],
+  ['Estoy ___. ¡Mi boda es mañana! (a man talking)','feliz','felicísimo'],
+  ['El baño está ___. Nadie lo limpió esta semana.','sucio','sucísimo'],
+  ['La cocina está ___. Mi mamá la limpió con la esponja.','limpio','limpísima'],
+  ['Barrer el piso es ___.','fácil','facilísimo'],
+  ['Las películas de terror son ___ para mí.','aburrido','aburridísimas'],
+].map(([ask, adj, answer])=>({ ask:`${ask} (${adj})`, hint:'very ___ — absolute superlative', answer, why:absSupWhy(adj) }));
+function absSupItems(n=24){
+  const gen = ABS_ADJS.flatMap(([adj,en])=>ABS_WHO.map(([who,g,pl])=>({ ask:`${who} · ${adj}`, hint:`very ${en} — agrees with ${who}`,
+    answer:absSup(adj,g,pl), why:absSupWhy(adj) })));
+  return shuffle([...ABS_SENTENCES, ...shuffle(gen).slice(0,n)]);
+}
+
+// The questions on the class sheets, as multiple choice.
+const U6_NOTES = [
+  ['When the relationship is unequal, what goes before a noun, adjective or adverb?',['más / menos … que','tan … como','el más … de'],0,'Unequal comparisons: más or menos + word + que.'],
+  ['How do you compare with a verb? ("He eats less than her.")',['verb + menos que','menos + verb + que','verb + menos de'],0,'With a verb the más / menos que comes right after it: Él come menos que ella.'],
+  ['Which adjectives have an irregular comparative form?',['bueno, malo, joven, viejo','alto, bajo, grande, pequeño','limpio, sucio, rico, feliz'],0,'mejor, peor, menor, mayor.'],
+  ['How are superlatives formed in Spanish?',['article + noun + más/menos + adjective + de','más + adjective + que','adjective + -ísimo'],0,'el chico más alto de la clase.'],
+  ['What happens if you omit the noun?',['article + más/menos + adjective + de','más/menos + adjective + de (no article)','article + noun + de'],0,'Keep the article: Luis es el más alto de la clase.'],
+  ['How are absolute superlatives formed?',['drop the final vowel, add -ísimo / -ísima / -ísimos / -ísimas','add más before the adjective','article + más + adjective'],0,'cansado → cansadísimo; it still agrees with the noun.'],
+  ['What is the English equivalent of an absolute superlative?',['very / extremely','the most','more … than'],0,'cansadísimo = very (extremely) tired.'],
+  ['What are the irregular formations?',['c → qu, g → gu, z → c (riquísimo, larguísimo, felicísimo)','no irregulars — every adjective just adds -ísimo','o → ue (buenísimo → bueníssimo)'],0,'The spelling changes keep the sound: rico → riquísimo, largo → larguísimo, feliz → felicísimo.'],
+  ['"Golden Rule" of agreement: in "Ellas están más cansadas", why cansadas?',['the adjective agrees with ellas (feminine plural)','más always makes it plural','cansadas agrees with más'],0,'Even in comparisons the adjective matches the noun it describes.'],
+].map(([ask, opts, i, why])=>({ ask, hint:'from the class notes', answer:opts[i], choices:shuffle(opts).map(o=>[o,'📒']), why }));
+
 const S2_GRAMMAR = [
   { id:'s2-ser', unit:'s2u4', name:'Ser', emoji:'🆔', blurb:'soy · eres · es · somos · sois · son — and what ser is for',
     build(){ const conj = FORMS.flatMap(k=>shuffle(SUBJ_BY_FORM[k]).slice(0,3).map(p=>({ ask:`${p.es} · ser`, hint:p.en, answer:SER_FORMS[k],
@@ -3616,6 +3769,21 @@ const S2_GRAMMAR = [
     build(){ return shuffle(CGZ_ITEMS); } },
   { id:'s2-accident-vocab', unit:'s2u10', name:'Vocabulario en Contexto', emoji:'🩹', blurb:'the Task #30.1 sentences',
     build(){ return shuffle(ACCIDENT_ITEMS); } },
+  { id:'s2-u6-notes', unit:'s2u6', name:'Apuntes', emoji:'📒', blurb:'the questions on the class sheets',
+    build(){ return shuffle(U6_NOTES.map(it=>({...it, choices:shuffle([...it.choices])}))); } },
+  { id:'s2-comparativos', unit:'s2u6', name:'Comparativos', emoji:'⚖️', blurb:'más … que · menos … que',
+    build(){ return shuffle(CMP_ITEMS); } },
+  { id:'s2-comp-irr', unit:'s2u6', name:'Comparativos Irregulares', emoji:'⚡', blurb:'mejor · peor · menor · mayor',
+    build(){ return shuffle(IRR_CMP_ITEMS); } },
+  { id:'s2-golden', unit:'s2u6', name:'La Regla de Oro', emoji:'🧲', blurb:'más alta · más cansados — the adjective still agrees',
+    build(){ return shuffle(GOLDEN_ITEMS.map(it=>({...it, choices:shuffle([...it.choices])}))); } },
+  { id:'s2-superlativos', unit:'s2u6', name:'Superlativos', emoji:'🏆', blurb:'el chico más alto de la clase',
+    build(){ return shuffle([...SUP_ITEMS, ...SUP_CHOICE_ITEMS.map(it=>({...it, choices:shuffle([...it.choices])}))]); } },
+  { id:'s2-isimo', unit:'s2u6', name:'Superlativo Absoluto', emoji:'💯', blurb:'cansadísimo · riquísimo · larguísimo · felicísimo',
+    build(){ return absSupItems(); } },
+  { id:'s2-u6-mix', unit:'s2u6', name:'Practice Test', emoji:'📝', blurb:'everything from Unit 6, mixed', mix:true,
+    build(){ const ds=S2_GRAMMAR.filter(g=>g.unit==='s2u6' && !g.mix);
+      return shuffle(ds.flatMap(g=>g.build())).slice(0,40); } },
 ];
 
 
