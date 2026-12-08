@@ -3664,6 +3664,46 @@ const U6_NOTES = [
   ['"Golden Rule" of agreement: in "Ellas están más cansadas", why cansadas?',['the adjective agrees with ellas (feminine plural)','más always makes it plural','cansadas agrees with más'],0,'Even in comparisons the adjective matches the noun it describes.'],
 ].map(([ask, opts, i, why])=>({ ask, hint:'from the class notes', answer:opts[i], choices:shuffle(opts).map(o=>[o,'📒']), why }));
 
+// "Irregular Superlatives" sheet: el/la mejor, los/las mejores… they agree in number only (no -a).
+const IRR_SUP_WHY = 'bueno → el/la mejor, los/las mejores · malo → peor(es) · joven → menor(es) · viejo → mayor(es). The article shows gender; the word only adds -es.';
+const IRR_SUP_FORMS = [['m',0,'el'],['f',0,'la'],['m',1,'los'],['f',1,'las']];
+const IRR_SUP_TABLE = Object.entries({bueno:'the best', malo:'the worst', joven:'the youngest', viejo:'the oldest'}).flatMap(([adj,en])=>
+  IRR_SUP_FORMS.map(([g,pl,art])=>({ ask:`${adj} · ${art==='el'?'masculine singular':art==='la'?'feminine singular':art==='los'?'masculine plural':'feminine plural'}`,
+    hint:`${en} — article + word`, answer:`${art} ${IRR_CMP[adj][pl]}`, why:IRR_SUP_WHY })));
+const IRR_SUP_SENTENCES = [
+  ['Marta es ___ estudiante de la clase.','the best','la mejor'],
+  ['Mis primos son ___ ___ la familia.','the youngest — type all three words','los menores de'],
+  ['Este es ___ hotel ___ país.','the worst — type all three words','el peor del'],
+  ['Mi padre es ___ ___ sus hermanos.','the oldest — type all three words','el mayor de'],
+  ['Ellos son ___ jugadores ___ equipo.','the best — type all three words','los mejores del'],
+  ['Esa película es ___ ___ año.','the worst — type all three words','la peor del'],
+  ['Es ___ jugadora del equipo.','the best','la mejor'],
+  ['Este es ___ restaurante de la ciudad.','the worst','el peor'],
+  ['Mis abuelos son ___ de la familia.','the oldest','los mayores'],
+  ['Mi hermanita es ___ de los primos.','the youngest','la menor'],
+].map(([ask, hint, answer])=>({ ask, hint, answer, why:IRR_SUP_WHY+' de + el = del.' }));
+
+// "What is a superlative?" sheet: examples and ¡A practicar!
+const SUP2_WHY = 'el/la/los/las + noun + más/menos + adjective + de. The adjective agrees; de + el = del.';
+const SUP2_ITEMS = [
+  ['Es ___ todos. (It\'s the most expensive menu of all.)','el menú más caro de'],
+  ['Es ___ la clase. (She\'s the least nice girl in the class.)','la chica menos simpática de'],
+  ['¿El restaurante nuevo? Es ___ la ciudad. (the most elegant — no noun)','el más elegante de'],
+  ['Recomiendo la langosta. Es ___ menú. (the tastiest — no noun)','la más sabrosa del'],
+  ['Yo soy ___ la clase. (I am the smartest person in the class.)','la persona más inteligente de'],
+  ['Ella es ___ su familia. (She is the least tall girl in her family.)','la chica menos alta de'],
+  ['Hoy es ___ año. (Today is the longest day of the year.)','el día más largo del'],
+  ['Ellos son ___ la escuela. (They are the most handsome boys in the school.)','los chicos más guapos de'],
+  ['Yo soy ___ mi familia. (I\'m the funniest person in my family.)','la persona más cómica de'],
+  ['¡Ella es ___! (She\'s the nicest!)','la más simpática'],
+].map(([ask, answer])=>({ ask, hint:'fill in the whole superlative — accents count', answer, why:SUP2_WHY }));
+U6_NOTES.push(...[
+  ['A superlative says something is…',['the most or the least of a group','more or less than one other thing','very / extremely'],0,'Superlative = the most / the least of a group: the best, the worst, the most delicious, the least expensive.'],
+  ['When can you leave the noun out of a superlative?',['when it\'s clear who or what you\'re talking about','never','only with mejor and peor'],0,'¿El restaurante nuevo? Es el más elegante de la ciudad.'],
+  ['el más = ? · el menos = ?',['the most · the least','more · less','very · not very'],0,'¡Ojo! With el/la/los/las, más and menos change meaning: más = more, but el más = the most.'],
+  ['Mis abuelos son los mayores de la familia. Why mayores?',['it agrees with abuelos (plural)','mayor always ends in -es','it agrees with familia'],0,'¡Ojo! The superlative agrees: abuelos → mayores.'],
+].map(([ask, opts, i, why])=>({ ask, hint:'from the class notes', answer:opts[i], choices:shuffle(opts).map(o=>[o,'📒']), why })));
+
 const S2_GRAMMAR = [
   { id:'s2-ser', unit:'s2u4', name:'Ser', emoji:'🆔', blurb:'soy · eres · es · somos · sois · son — and what ser is for',
     build(){ const conj = FORMS.flatMap(k=>shuffle(SUBJ_BY_FORM[k]).slice(0,3).map(p=>({ ask:`${p.es} · ser`, hint:p.en, answer:SER_FORMS[k],
@@ -3781,6 +3821,10 @@ const S2_GRAMMAR = [
     build(){ return shuffle([...SUP_ITEMS, ...SUP_CHOICE_ITEMS.map(it=>({...it, choices:shuffle([...it.choices])}))]); } },
   { id:'s2-isimo', unit:'s2u6', name:'Superlativo Absoluto', emoji:'💯', blurb:'cansadísimo · riquísimo · larguísimo · felicísimo',
     build(){ return absSupItems(); } },
+  { id:'s2-sup-irr', unit:'s2u6', name:'Superlativos Irregulares', emoji:'🥇', blurb:'el/la mejor · los/las peores · el menor · las mayores',
+    build(){ return shuffle([...IRR_SUP_TABLE, ...IRR_SUP_SENTENCES]); } },
+  { id:'s2-sup-practicar', unit:'s2u6', name:'¡A Practicar! Superlativos', emoji:'✍️', blurb:'el menú más caro de todos · la chica menos alta de su familia',
+    build(){ return shuffle(SUP2_ITEMS); } },
   { id:'s2-u6-mix', unit:'s2u6', name:'Practice Test', emoji:'📝', blurb:'everything from Unit 6, mixed', mix:true,
     build(){ const ds=S2_GRAMMAR.filter(g=>g.unit==='s2u6' && !g.mix);
       return shuffle(ds.flatMap(g=>g.build())).slice(0,40); } },
