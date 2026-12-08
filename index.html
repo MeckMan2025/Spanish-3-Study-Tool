@@ -2390,7 +2390,7 @@ const S2_DATA = {
     },
     {
       id:"s2u6",
-      name:"Unit 6 — Los Quehaceres",
+      name:"Unit 5 — Los Quehaceres",
       sets:[
         { name:"Chore Verbs", words:[
           {es:"arreglar el cuarto", en:"to straighten the room"},
@@ -2866,7 +2866,7 @@ const S2_VERBS = [
   _irr("torcerse","to sprain/to twist",{yo:"tuerzo",tu:"tuerces",el:"tuerce",nos:"torcemos",vos:"torcéis",ellos:"tuercen"}),
   _boot("tropezar","to trip","e-ie"),_reg("examinar","to examine"),_boot("moverse","to move","o-ue"),
   _reg("recetar","to prescribe"),_reg("sangrar","to bleed"),_boot("sentirse","to feel","e-ie"),
-  // Unit 6 — Los Quehaceres
+  // Unit 5 — Los Quehaceres
   _reg("ayudar","to help"),_reg("barrer","to sweep"),_reg("cambiar","to change"),_reg("cocinar","to cook"),
   _reg("cortar","to cut"),_irr("dar","to give",{yo:"doy",tu:"das",el:"da",nos:"damos",vos:"dais",ellos:"dan"}),
   _boot("fregar","to scrub/to mop","e-ie"),
@@ -3511,7 +3511,7 @@ function natRecognitionItems(){
   return out;
 }
 
-// ---- Spanish 2 Unit 6 (Los Quehaceres): comparisons of inequality and superlatives ----
+// ---- Spanish 2 Unit 5 (Los Quehaceres; id s2u6): comparisons of inequality and superlatives ----
 // From the class sheets: "Comparisons of Inequality" and "Superlatives".
 const CMP_WHY = 'Unequal: más / menos + noun, adjective or adverb + que. With a verb: verb + más / menos que.';
 const CMP_ITEMS = [
@@ -3825,7 +3825,7 @@ const S2_GRAMMAR = [
     build(){ return shuffle([...IRR_SUP_TABLE, ...IRR_SUP_SENTENCES]); } },
   { id:'s2-sup-practicar', unit:'s2u6', name:'¡A Practicar! Superlativos', emoji:'✍️', blurb:'el menú más caro de todos · la chica menos alta de su familia',
     build(){ return shuffle(SUP2_ITEMS); } },
-  { id:'s2-u6-mix', unit:'s2u6', name:'Practice Test', emoji:'📝', blurb:'everything from Unit 6, mixed', mix:true,
+  { id:'s2-u6-mix', unit:'s2u6', name:'Practice Test', emoji:'📝', blurb:'everything from Los Quehaceres, mixed', mix:true,
     build(){ const ds=S2_GRAMMAR.filter(g=>g.unit==='s2u6' && !g.mix);
       return shuffle(ds.flatMap(g=>g.build())).slice(0,40); } },
 ];
