@@ -179,6 +179,8 @@
   .progtxt{font-size:12px; font-weight:800; color:var(--muted)}
   .qmeta{text-align:center; font-size:12px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:var(--accent2); margin:22px 0 4px}
   .prompt{text-align:center; font-size:40px; font-weight:800; margin:6px 0 4px; line-height:1.15}
+  .prompt.mid{font-size:24px; line-height:1.3}
+  .prompt.long{font-size:17px; font-weight:500; text-align:left; line-height:1.5; white-space:pre-line}
   .askside{text-align:center; color:var(--muted); font-size:13px; font-weight:700; margin-bottom:20px}
   .answer{display:flex; gap:10px; max-width:460px; margin:0 auto}
   .answer input{
@@ -3736,6 +3738,103 @@ U6_NOTES.push(...[
   ['Mis abuelos son los mayores de la familia. Why mayores?',['it agrees with abuelos (plural)','mayor always ends in -es','it agrees with familia'],0,'¡Ojo! The superlative agrees: abuelos → mayores.'],
 ].map(([ask, opts, i, why])=>({ ask, hint:'from the class notes', answer:opts[i], choices:shuffle(opts).map(o=>[o,'📒']), why })));
 
+// ---- Spanish 2 Unit 5 study guide (exam Fri Dec 18) ----
+// A. Vocabulario: the 15 sentences, answers from the English word bank on the sheet.
+const SG5_VOCAB = [
+  ['Yo vivo en una casa que tiene cinco ___. Es perfecto porque hay 5 miembros de mi familia.','bedrooms','dormitorios'],
+  ['La parte más baja de mi casa es el ___. Durante los tornados es buena idea bajar aquí para estar seguros.','basement','sótano'],
+  ['Si mi ropa no está ___, yo no puedo relajarme. Tengo que ir al lavadero inmediatamente.','clean (agrees with ropa)','limpia'],
+  ['Está bien si necesitas tomar un ___ antes de contestar. Piensa y después, habla.','moment','momento'],
+  ['Por favor, hijo, pon la mesa en el ___. Es la hora de comer.','dining room','comedor'],
+  ['Cada semana, tenemos que ___ y ponerla en la calle.','to take out the trash','sacar la basura'],
+  ['¡No hay escuela hoy! ¡Whoo Whoo! Pero alguien necesita ___ o no podemos ir afuera.','to shovel the snow','quitar la nieve con la pala'],
+  ['Algún día, espero vivir en un ___ en la ciudad de Nueva York. Yo quiero vivir en un edificio antiguo y bonito.','apartment','apartamento'],
+  ['Los árboles han cambiado de su color. Pienso que este fin de semana yo tengo que ___ las hojas.','to rake','rastrillar'],
+  ['Bob ___ vive en una piña bajo del mar. Su mejor amigo se llama Patrick.','sponge','Esponja'],
+  ['Yo no recibo ___ dinero para todas las cosas que completo para ayudar en casa. Debo hablar con mis padres.','enough','bastante'],
+  ['El ___ donde cuelgo (hang up) mi ropa es pequeño. Pero no tengo que compartirlo.','closet','armario'],
+  ['Si tienes mascotas en tu casa, es importante ___ frecuentemente.','to vacuum','pasar la aspiradora'],
+  ['¿Cuáles ___ haces en tu casa? Yo hago la cama y pongo la mesa.','chores','quehaceres'],
+  ['En mi familia cada persona tiene que ___ la cena una noche por semana. Me gusta preparar las enchiladas o los espaguetis.','to cook','cocinar'],
+].map(([ask, hint, answer])=>({ ask, hint:`word bank: ${hint}`, answer, why:`${hint} = ${answer}` }));
+
+// B. Lógico o Ilógico.
+const SG5_LOGICO = [
+  ['Muchos padres tienen que decirles a sus hijos que deben arreglar el cuarto porque está sucio.','Lógico','A dirty room needs straightening up.'],
+  ['En los hoteles, tienen que limpiar los baños cuando hay nuevos huéspedes.','Lógico','New guests → clean bathrooms.'],
+  ['En el verano, cuando hace buen tiempo, debes cortar el césped.','Lógico','Summer + nice weather → mow the lawn.'],
+  ['Si los animales quieren comer algo, es el tiempo de dar de comer al perro.','Lógico','Hungry animals → feed the dog.'],
+  ['Cada noche, antes de acostarme, yo hago la cama.','Ilógico','You make the bed after you get up, not right before you go to sleep.'],
+  ['Yo duermo en la despensa de mi casa por la noche.','Ilógico','La despensa is the pantry. You sleep in el dormitorio.'],
+  ['Yo lavo la ropa en la escalera de mi casa.','Ilógico','You do laundry in el lavadero, not on the stairs.'],
+  ['Cuelgo (hang up) toda la ropa que tengo en mi jardín.','Ilógico','You hang your clothes in el armario, not the yard.'],
+  ['Mis padres quitan los platos del techo después de comer.','Ilógico','El techo is the roof. You clear dishes from la mesa.'],
+  ['Mi mamá quita el polvo en la sala.','Lógico','Dusting the living room makes sense.'],
+].map(([ask, answer, why])=>({ ask, hint:'¿lógico o ilógico?', answer, why, choices:[['Lógico','✅'],['Ilógico','❌']] }));
+
+// C. Personal questions: pick the answer built the right way.
+const SG5_PERSONAL = [
+  ['¿Cuál libro es el mejor de la biblioteca?',['Harry Potter es el mejor libro de la biblioteca.','Harry Potter es el más bueno libro de la biblioteca.','Harry Potter es mejor libro que la biblioteca.'],0,'bueno → el mejor; superlatives use de.'],
+  ['¿Cuál deporte es el peor de todos?',['El golf es el peor deporte de todos.','El golf es el más malo deporte de todos.','El golf es peor deporte que todos.'],0,'malo → el peor; no "más".'],
+  ['¿Qué profe es el mayor de PVHS?',['El Sr. López es el mayor de PVHS.','El Sr. López es el más viejo que PVHS.','El Sr. López es mayor de PVHS.'],0,'viejo → el mayor (keep the article), + de.'],
+  ['¿Quién es menor, tú o tu hermano?',['Mi hermano es menor que yo.','Mi hermano es más menor que yo.','Mi hermano es menor de yo.'],0,'Comparing two people: menor que (no "más"). After que use yo, not mí.'],
+  ['¿Quién es más creativo, tu mamá o tu papá?',['Mi mamá es más creativa que mi papá.','Mi mamá es más creativo que mi papá.','Mi mamá es más creativa de mi papá.'],0,'creativa agrees with mamá; comparisons use que.'],
+].map(([ask, opts, i, why])=>({ ask, hint:'answer in a full sentence', answer:opts[i], choices:shuffle(opts).map(o=>[o,'💬']), why }));
+
+// D. Pedro (20 años, lava el coche, tres coches, duerme 8 horas, bebe agua, jugo y refrescos)
+//    vs Deb (30 años, lava los platos y la ropa, sólo bici, duerme 10 horas, bebe agua).
+const SG5_PD_WHY = 'Pedro: 20 años, 3 coches, 8 horas, agua + jugo + refrescos. Deb: 30 años, 0 coches (bici), 10 horas, agua.';
+const SG5_PEDRO_DEB = [
+  ['more than',['Pedro tiene más coches que Deb.','Pedro tiene más coches de Deb.','Pedro tiene más coche que Deb.'],0],
+  ['less than',['Pedro duerme menos que Deb.','Pedro duerme menos de Deb.','Pedro menos duerme que Deb.'],0],
+  ['older',['Deb es mayor que Pedro.','Deb es más mayor que Pedro.','Deb es mayora que Pedro.'],0],
+  ['younger',['Pedro es menor que Deb.','Pedro es más joven de Deb.','Pedro es menor de Deb.'],0],
+  ['your choice: drinks',['Pedro bebe más bebidas que Deb.','Pedro bebe más bebidas de Deb.','Pedro bebe bebidas más que Deb.'],0],
+  ['less than (cars)',['Deb tiene menos coches que Pedro.','Deb tiene menos coches de Pedro.','Deb tiene menos coche que Pedro.'],0],
+  ['more than (sleep)',['Deb duerme más que Pedro.','Deb duerme más de Pedro.','Deb más duerme que Pedro.'],0],
+].map(([ask, opts, i])=>({ ask:`Pedro vs Deb · ${ask}`, hint:'Remember to include ALL the pieces', answer:opts[i], choices:shuffle(opts).map(o=>[o,'⚖️']), why:SG5_PD_WHY }));
+
+// F. Leer: La familia perfecta + the 5 comprehension questions.
+const SG5_READING = 'En la familia García, todos ayudan con los quehaceres. Marta es la más organizada de la casa; su cuarto siempre está impecable. Su hermano menor, Pablo, es menos ordenado que ella, pero lava los platos más rápido que nadie. El abuelo Juan barre el piso con una dedicación fuertísima. La mamá de Marta, aunque trabaja mucho, cocina las comidas más deliciosas del mundo, y su paella es buenísima. El papá siempre dice que Marta es más trabajadora que muchos adultos, especialmente cuando cuida a su hermanito. ¡Es la familia más perfecta del barrio!';
+const SG5_LEER = [
+  ['¿Quién es la persona más organizada de la familia García?',['Pablo','Marta','El abuelo Juan','La mamá'],1,'"Marta es la más organizada de la casa."'],
+  ['¿Qué quehacer hace Pablo mejor que los demás?',['Cocinar','Lavar los platos','Barrer el patio','Cuidar a su hermanito'],1,'"…lava los platos más rápido que nadie."'],
+  ['¿Quién cocina las comidas más deliciosas?',['La mamá','Marta','El papá','El abuelo Juan'],0,'"La mamá … cocina las comidas más deliciosas del mundo."'],
+  ['¿Qué hace el abuelo Juan?',['Lava los platos','Cocina paella','Barre el patio','Cuida al hermanito'],2,'"El abuelo Juan barre el piso…" (the sheet\'s choice says el patio).'],
+  ['¿Por qué el papá dice que Marta trabaja como un adulto?',['Porque cuida a su hermanito','Porque cocina las comidas','Porque limpia el patio','Porque lava los platos más rápido'],0,'"…especialmente cuando cuida a su hermanito."'],
+].map(([q, opts, i, why])=>({ ask:`📖 ${SG5_READING}\n\n${q}`, hint:'La familia perfecta', answer:opts[i], choices:opts.map(o=>[o,'📖']), why }));
+
+// "Ahora, escribe 5 frases que usan superlativos absolutos sobre la familia García."
+const SG5_ISIMO = [
+  ['Marta es muy organizada. → Marta es ___.','organizadísima','organizada → organizadísima (feminine).'],
+  ['La paella de la mamá es muy buena. → La paella es ___.','buenísima','buena → buenísima.'],
+  ['Las comidas de la mamá son muy deliciosas. → Las comidas son ___.','deliciosísimas','deliciosas → deliciosísimas (feminine plural).'],
+  ['Pablo lava los platos muy rápido. → Pablo es ___.','rapidísimo','rápido → rapidísimo (the accent moves to the í).'],
+  ['El abuelo Juan es muy trabajador. → El abuelo es ___.','trabajadorísimo','Ends in a consonant: just add -ísimo.'],
+  ['La dedicación del abuelo es muy fuerte. → Su dedicación es ___.','fuertísima','fuerte → fuertísima.'],
+  ['Marta es muy trabajadora. → Marta es ___.','trabajadorísima','trabajadora → trabajadorísima.'],
+  ['El cuarto de Marta está muy limpio. → Su cuarto está ___.','limpísimo','limpio → limpísimo (drop the -io, keep one i).'],
+].map(([ask, answer, why])=>({ ask, hint:'superlativo absoluto: -ísimo / -ísima', answer, why }));
+
+// G. Conecta: the 12 culture statements → topic.
+const SG5_CONECTA_OPTS = ['Las Posadas','Granada','Los Villancicos','Hacer la vista gorda','¡Qué fuerte!','Dormirse en los laureles','Los Tamales','El Lago Titicaca','Panetón','Día de los Inocentes','Las Ramblas','El Año Nuevo'];
+const SG5_CONECTA = [
+  ['This holiday is celebrated in many Latin American countries with fuegos artificiales.','El Año Nuevo'],
+  ['This street in Barcelona is famous for its stores, art, music, cafes and market, La Boquería.','Las Ramblas'],
+  ['This celebration is similar to "April Fools Day" where pranks are played on friends and family.','Día de los Inocentes'],
+  ['These "Christmas Carols" are sung during the winter season while walking door to door.','Los Villancicos'],
+  ['This location is important to the indigenous culture of the region. You can take boat rides and see local hand made crafts.','El Lago Titicaca'],
+  ['This food is traditionally eaten at Christmas time and is as important to the family to make as it is to eat.','Los Tamales'],
+  ['"To be lazy after accomplishing something."','Dormirse en los laureles'],
+  ['This celebration lasts for 9 nights and includes velas, villancicos and piñatas.','Las Posadas'],
+  ['This city is famous for its colonial architecture and close proximity to islands.','Granada'],
+  ['This common dessert is eaten in Perú with hot chocolate and often given to others.','Panetón'],
+  ['"How Shocking!"','¡Qué fuerte!'],
+  ['To look the other way.','Hacer la vista gorda'],
+].map(([ask, answer])=>({ ask, hint:'Conecta: which topic?', answer, why:`${answer}: ${ask}`,
+  choices:()=>shuffle([answer, ...shuffle(SG5_CONECTA_OPTS.filter(o=>o!==answer)).slice(0,3)]).map(o=>[o,'🌎']) }));
+const sg5Conecta = () => shuffle(SG5_CONECTA.map(it=>({...it, choices:it.choices()})));
+
 const S2_GRAMMAR = [
   { id:'s2-ser', unit:'s2u4', name:'Ser', emoji:'🆔', blurb:'soy · eres · es · somos · sois · son — and what ser is for',
     build(){ const conj = FORMS.flatMap(k=>shuffle(SUBJ_BY_FORM[k]).slice(0,3).map(p=>({ ask:`${p.es} · ser`, hint:p.en, answer:SER_FORMS[k],
@@ -3869,6 +3968,19 @@ const S2_GRAMMAR = [
           choices:shuffle([w, ...shuffle(mt.filter(x=>x!==w)).slice(0,3)]).map(x=>[x.en,'🔀']) })),
         ...shuffle(sup).slice(0,15),
       ]; } },
+  // Unit 5 study guide (exam Fri Dec 18): one drill per section of the sheet, then the whole guide mixed.
+  { id:'s2-sg5-vocab', unit:'s2u6', name:'Study Guide A — Vocabulario', emoji:'🧽', blurb:'the 15 fill-in sentences, word bank in English',
+    build(){ return shuffle(SG5_VOCAB); } },
+  { id:'s2-sg5-logico', unit:'s2u6', name:'Study Guide B — ¿Lógico o Ilógico?', emoji:'🤔', blurb:'the 10 chore sentences',
+    build(){ return shuffle(SG5_LOGICO); } },
+  { id:'s2-sg5-cd', unit:'s2u6', name:'Study Guide C–D — Comparaciones', emoji:'⚖️', blurb:'personal questions + Pedro vs Deb',
+    build(){ return [...shuffle(SG5_PERSONAL), ...shuffle(SG5_PEDRO_DEB)]; } },
+  { id:'s2-sg5-leer', unit:'s2u6', name:'Study Guide F — Leer + -ísimo', emoji:'📖', blurb:'La familia perfecta: 5 questions, then -ísimo about the Garcías',
+    build(){ return [...SG5_LEER, ...shuffle(SG5_ISIMO)]; } },
+  { id:'s2-sg5-conecta', unit:'s2u6', name:'Study Guide G — Conecta (cultura)', emoji:'🎄', blurb:'Las Posadas · Panetón · ¡Qué fuerte! · Las Ramblas…',
+    build(){ return sg5Conecta(); } },
+  { id:'s2-sg5-all', unit:'s2u6', name:'Study Guide — Exam Practice', emoji:'🎯', blurb:'the whole study guide, like Friday Dec 18', mix:true,
+    build(){ return [...shuffle(SG5_VOCAB), ...shuffle(SG5_LOGICO), ...shuffle(SG5_PERSONAL), ...shuffle(SG5_PEDRO_DEB), ...SG5_LEER, ...shuffle(SG5_ISIMO).slice(0,5), ...sg5Conecta()]; } },
   { id:'s2-u6-mix', unit:'s2u6', name:'Practice Test', emoji:'📝', blurb:'everything from Los Quehaceres, mixed', mix:true,
     build(){ const ds=S2_GRAMMAR.filter(g=>g.unit==='s2u6' && !g.mix);
       return shuffle(ds.flatMap(g=>g.build())).slice(0,40); } },
@@ -4752,7 +4864,7 @@ function renderGrammarQuiz(c){
   let h=`<div class="stage">
     <div class="prog"><div class="progtxt">${s.i+1} / ${s.queue.length}</div>
       <div class="progbar"><i style="width:${pct}%"></i></div><div class="progtxt">✓ ${s.correct}</div></div>
-    <div class="prompt">${esc(it.ask)}</div>
+    <div class="prompt${it.ask.length>250?' long':it.ask.length>90?' mid':''}">${esc(it.ask)}</div>
     <div class="askside">${esc(it.hint)}</div>`;
   if(s.result==='right'){
     h+=`<div class="feedback good">✓ ¡Correcto!<span class="corr"><b>${esc(it.answer)}</b></span></div>
