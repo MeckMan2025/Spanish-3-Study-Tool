@@ -1695,7 +1695,7 @@ function norm(s){
     .normalize("NFD").replace(/[̀-ͯ]/g,"")   // strip accents (ñ->n, á->a)
     .replace(/\(.*?\)/g," ")                            // drop (parentheticals)
     .replace(/[¿?¡!.,;:"']/g," ")
-    .replace(/\b(to|el|la|los|las|un|una)\b/g," ")      // drop articles / "to"
+    .replace(/\b(to|the|el|la|los|las|un|una)\b/g," ")  // drop articles / "to"
     .replace(/[^a-z0-9 ]/g," ")
     .replace(/\s+/g," ").trim();
 }
@@ -1725,10 +1725,27 @@ function normEs(s){
 function acceptableEs(expected){
   const set=new Set();
   const noParen=expected.replace(/\(.*?\)/g," ");
-  [expected, noParen].forEach(v=>{ const n=normEs(v); if(n) set.add(n); });
-  expected.split("/").forEach(p=>{ const n=normEs(p); if(n) set.add(n); });
+  const add=v=>{ const n=normEs(v); if(n) set.add(n); };
+  [expected, noParen].forEach(add);
+  // "barrer el piso/suelo" is one phrase with a word that can be swapped:
+  // barrer el piso or barrer el suelo, never just "suelo". A slash between
+  // whole phrases ("el bebé / la bebé") is two separate answers.
+  const parts=noParen.trim().split("/");
+  const swap=parts.length===2 && /\S\s+\S/.test(parts[0].trim()) && !/\s/.test(parts[1].trim()) && !/\s$/.test(parts[0]);
+  if(swap){ add(parts[0]); add(parts[0].replace(/\S+$/, parts[1].trim())); }
+  else parts.forEach(add);
+  // "limpio (-a)": the sheets write it "limpio, a", and limpia is right too.
+  if(/\(-a\)\s*$/.test(expected)){
+    const m=noParen.trim();
+    [m+" a", m+"/a", m+" -a", /o$/.test(m) ? m.replace(/o$/,"a") : m+"a"].forEach(add);
+  }
   return set;
 }
+// Words on the same list that share an English meaning: "room" is la habitación
+// and also el cuarto (room/bedroom), so going English → Spanish both are right.
+const senses = en => en.toLowerCase().split("/").map(x=>x.trim()).filter(Boolean);
+const twinsOf = (w, words) => { const mine=senses(w.en); return words.filter(x=>x.es!==w.es && senses(x.en).some(e=>mine.includes(e))).map(x=>x.es); };
+const checkAny = (user, answers) => answers.some(a=>checkAns(user, a, true));
 // dir 'en2es' means the answer is Spanish (article required); 'es2en' means English (lenient).
 function checkAns(user, answer, answerIsEs){
   if(!user || !user.trim()) return false;
@@ -2332,7 +2349,7 @@ const S2_DATA = {
     MAP_UNIT,
     {
       id:"s2u5",
-      name:"Unit 5 — La Niñez",
+      name:"Unit 4 — La Niñez",
       sets:[
         { name:"Verbs", words:[
           {es:"había", en:"there was/there were"},
@@ -2885,7 +2902,7 @@ const S2_VERBS = [
   _boot("vestirse","to get dressed","e-i"),
   _irr("ser","to be",{yo:"soy",tu:"eres",el:"es",nos:"somos",vos:"sois",ellos:"son"}),
   _irr("estar","to be",{yo:"estoy",tu:"estás",el:"está",nos:"estamos",vos:"estáis",ellos:"están"}),
-  // Unit 5 — La Niñez
+  // Unit 4 — La Niñez
   _reg("abrazarse","to hug (each other)"),_reg("besarse","to kiss (each other)"),_reg("coleccionar","to collect"),
   _boot("divertirse","to have fun","e-ie"),_reg("felicitar","to congratulate"),_reg("llorar","to cry"),
   _boot("mentir","to lie","e-ie"),_reg("molestar","to bother"),
@@ -3186,7 +3203,7 @@ const IMPF_SENTENCES = [
   fill('A menudo yo ___ (abrir) la ventana para no tener tanto calor.','abría','Yo, -ir: -ía. "A menudo" signals the imperfect.'),
 ];
 
-// Unit 5 study guide (the class sheet says "Sp 2: Unit 4 Study Guide"): Actividades C–H.
+// La Niñez study guide (the class sheet says "Sp 2: Unit 4 Study Guide"): Actividades C–H.
 const GUIDE_D = [
   ['De niño, mis amigos y yo ___ (reunirse) en la guardería infantil.','nos reuníamos','Nosotros, reflexive: nos + -íamos. Reunirse keeps the ú-stem only in the present; here it is reuníamos.'],
   ['Nosotros ___ (ir) allí porque nuestros padres trabajaban.','íbamos','Ir is irregular: iba, ibas, iba, íbamos, ibais, iban.'],
@@ -3741,7 +3758,7 @@ U6_NOTES.push(...[
 // ---- Spanish 2 Unit 5 study guide (exam Fri Dec 18) ----
 // A. Vocabulario: the 15 sentences, answers from the English word bank on the sheet.
 const SG5_VOCAB = [
-  ['Yo vivo en una casa que tiene cinco ___. Es perfecto porque hay 5 miembros de mi familia.','bedrooms','dormitorios'],
+  ['Yo vivo en una casa que tiene cinco ___. Es perfecto porque hay 5 miembros de mi familia.','bedrooms','dormitorios',['cuartos']],
   ['La parte más baja de mi casa es el ___. Durante los tornados es buena idea bajar aquí para estar seguros.','basement','sótano'],
   ['Si mi ropa no está ___, yo no puedo relajarme. Tengo que ir al lavadero inmediatamente.','clean (agrees with ropa)','limpia'],
   ['Está bien si necesitas tomar un ___ antes de contestar. Piensa y después, habla.','moment','momento'],
@@ -3756,7 +3773,7 @@ const SG5_VOCAB = [
   ['Si tienes mascotas en tu casa, es importante ___ frecuentemente.','to vacuum','pasar la aspiradora'],
   ['¿Cuáles ___ haces en tu casa? Yo hago la cama y pongo la mesa.','chores','quehaceres'],
   ['En mi familia cada persona tiene que ___ la cena una noche por semana. Me gusta preparar las enchiladas o los espaguetis.','to cook','cocinar'],
-].map(([ask, hint, answer])=>({ ask, hint:`word bank: ${hint}`, answer, why:`${hint} = ${answer}` }));
+].map(([ask, hint, answer, also])=>({ ask, hint:`word bank: ${hint}`, answer, also, why:`${hint} = ${answer}` }));
 
 // B. Lógico o Ilógico.
 const SG5_LOGICO = [
@@ -3958,12 +3975,12 @@ const S2_GRAMMAR = [
     build(){ return shuffle(SUP2_ITEMS); } },
   // Semana 16 quiz (Fri Dec 11): 15 spelling (English → Spanish), 10 vocab matching, 15 superlatives.
   { id:'s2-quiz16', unit:'s2u6', name:'Quiz de Práctica — Semana 16', emoji:'🗓️', blurb:'15 spelling + 10 matching + 15 superlatives, like Friday Dec 11',
-    build(){ const ws=S2_DATA.units.find(u=>u.id==='s2u6').sets.flatMap(st=>st.words).filter(w=>weeksOf(w).includes(16));
+    build(){ const u5=S2_DATA.units.find(u=>u.id==='s2u6').sets.flatMap(st=>st.words), ws=u5.filter(w=>weeksOf(w).includes(16));
       const sp=ws.filter(w=>w.part==='Spelling'), mt=ws.filter(w=>w.part==='Matching');
       const _en = w => w.en.split('/')[0];
       const sup=[...SUP_ITEMS, ...IRR_SUP_SENTENCES, ...SUP2_ITEMS, ...SUP_CHOICE_ITEMS.map(it=>({...it, choices:shuffle([...it.choices])}))];
       return [
-        ...shuffle(sp).map(w=>({ ask:`${_en(w)} → español`, hint:'spelling: article and accents count', answer:w.es, why:`${w.es} = ${w.en}` })),
+        ...shuffle(sp).map(w=>({ ask:`${_en(w)} → español`, hint:'spelling: article and accents count', answer:w.es, also:twinsOf(w,u5), why:`${w.es} = ${w.en}` })),
         ...shuffle(mt).map(w=>({ ask:w.es, hint:'matching: what does it mean?', answer:w.en, why:`${w.es} = ${w.en}`,
           choices:shuffle([w, ...shuffle(mt.filter(x=>x!==w)).slice(0,3)]).map(x=>[x.en,'🔀']) })),
         ...shuffle(sup).slice(0,15),
@@ -4227,7 +4244,12 @@ function switchLevel(n){
     tsession:null, gtopic:null, gsession:null, gsetup:null, gfolder:null, gfolderHome:false, vtense:null, ctopic:null, fsession:null, cstep:null, cselected:null, csession:null, msession:null, mpick:null, selected:null, session:null });
   render(); window.scrollTo(0,0);
 }
-function render(){ if(renderLevels()){ renderSidebar(); renderTop(); renderContent(); } save(); }
+// Enter moves on to the next word. Only one of these is ever waiting: leaving by
+// clicking Next used to leave the old one behind, and it skipped a later word.
+let _enterWait=null;
+function clearEnter(){ if(_enterWait){ document.removeEventListener("keydown",_enterWait); _enterWait=null; } }
+function onEnterOnce(fn){ clearEnter(); _enterWait=e=>{ if(e.key==="Enter"){ e.preventDefault(); clearEnter(); fn(); } }; document.addEventListener("keydown",_enterWait); }
+function render(){ clearEnter(); if(renderLevels()){ renderSidebar(); renderTop(); renderContent(); } save(); }
 
 function renderSidebar(){
   const sb=document.getElementById("sidebar");
@@ -4544,12 +4566,12 @@ function renderQuiz(c){
   if(s.result==="right"){
     const next=()=>{ s.i++; s.result=null; s.curWrong=false; render(); };
     c.querySelector("#next").onclick=next;
-    document.addEventListener("keydown", function onk(e){ if(e.key==="Enter"){ document.removeEventListener("keydown",onk); next(); } });
+    onEnterOnce(next);
   }else{
     const inp=c.querySelector("#ans"); inp.focus();
     c.querySelectorAll(".accbtn").forEach(b=>b.onclick=()=>insertChar(b.dataset.ch));
     const submit=()=>{
-      if(checkAns(inp.value, answer, answerIsEs)){
+      if(checkAns(inp.value, answer, answerIsEs) || (answerIsEs && checkAny(inp.value, twinsOf(w, unit().sets.flatMap(x=>x.words))))){
         if(!s.curWrong) s.correct++;
         s.result="right";
       }else{
@@ -4903,7 +4925,7 @@ function renderGrammarQuiz(c){
   }
   const inp=c.querySelector("#ans");
   const submit=()=>{
-    if(checkAns(inp.value, it.answer, true)){ if(!s.curWrong) s.correct++; s.result='right'; }
+    if(checkAny(inp.value, [it.answer, ...(it.also||[])])){ if(!s.curWrong) s.correct++; s.result='right'; }
     else { if(!s.curWrong){ s.wrong.push(it); s.curWrong=true; } s.result='wrong'; }
     render();
   };
@@ -5353,7 +5375,7 @@ function renderCQuiz(c){
   if(s.result==='right'){
     const next=()=>{ s.i++; s.result=null; s.curWrong=false; render(); };
     c.querySelector("#next").onclick=next;
-    document.addEventListener("keydown", function onk(e){ if(e.key==="Enter"){ document.removeEventListener("keydown",onk); next(); } });
+    onEnterOnce(next);
   }else{
     const inp=c.querySelector("#ans"); inp.focus();
     c.querySelectorAll(".accbtn").forEach(b=>b.onclick=()=>insertChar(b.dataset.ch));
@@ -5500,12 +5522,12 @@ function renderPractice(c){
   if(s.result==='right'){
     const next=()=>{ s.i++; s.result=null; s.curWrong=false; render(); };
     c.querySelector("#next").onclick=next;
-    document.addEventListener("keydown", function onk(e){ if(e.key==="Enter"){ document.removeEventListener("keydown",onk); next(); } });
+    onEnterOnce(next);
   }else{
     const inp=c.querySelector("#ans"); inp.focus();
     const submit=()=>{
       // Spanish answers need their accents; English ones stay forgiving.
-      if(state.direction==="es2en" ? isCorrect(inp.value, answerOf(w)) : checkAns(inp.value, answerOf(w), true)){
+      if(state.direction==="es2en" ? isCorrect(inp.value, answerOf(w)) : checkAny(inp.value, [answerOf(w), ...twinsOf(w, unit().sets.flatMap(x=>x.words))])){
         if(!s.curWrong) s.correct++;   // only first-try counts toward score
         s.result='right';
       }else{
